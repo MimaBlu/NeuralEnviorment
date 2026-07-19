@@ -13,6 +13,26 @@ Plan for V1 -->
     - Species H, the basic Herbovoire 
 Goal as of now create a foraging agent using an NN, ONE organism on a plane 
 
+V1 Product,
+End Result: Loaded map 100x100 better then I envision
+Creation Report - Decortive designs were vibecoded but all else and logic of map was personally 
+                  designed, Ive spent to much time on visuals and Im too eager for end results of
+                  interacting NNs and how I'll impletement their co-existence.
+V2 should expect the following goals and updates --->
+- better optimization for map 
+- organism with food, thirst, and sexual desire
+- NN design and impletement can begin 
+- Blueprint for the simple brain 
+- better camera spawnpoint so movablity is convienent 
+
+    ||
+    ||
+    ||  <---- Wait this is freaking cool
+    ||
+    \/
+
+V2 target, 
+
 
 Pre - design Structure 
 
@@ -46,7 +66,7 @@ Enviorment
 |   |--Enviornment
 |   |   |- Sensory of ~ 10 tiles 
 |   |   |- random bush(food) placement / spawn once consumed, max --> 150 bushes 
-|   |   |- Calories species can sprint(hunt mode) and burn through there hunger/thrist 1.5x quicker while prey stay constant \
+|   |   |- Calories species can sprint(hunt mode) and burn through there hunger/thrist 1.5x quicker while prey stay constant 
 |   |   |- 
 |   
 |-- Info and Knowledge Base (Csv and Pandas)    ~    will work directly Organisms and Enviornment 
@@ -74,7 +94,7 @@ The Enviornment will be made of all types of regions
 2) 
 The ecosystem will be comprised of 6 total creatures 
     - Basic species H (simple Herbivore) No special Mutants, its a Pacifist, prioritizing survival and offspring
-    - Basic species C (simple Carnivore) No special Mutants, its a predator, prioritizing survival and offspring
+    - Basic species C (simple Carnivore) No special Mutants, its a predator, prioritizing survival and offspring --> foxes
     - Species 1 (M) Mutant : Excels in rough terrain much faster, less likely to get injuried from hieghts and more likely to go off steep edges 
     - Species 2 (B) Mutant : Largest neural network and most intelligent speices, slightly below average in everything else 
     - Species 3 (A) Mutant : Amphibian Creature 

@@ -1,0 +1,6 @@
+numpy
+torch
+ursina
+pygame-ce
+matplotlib
+pandas
