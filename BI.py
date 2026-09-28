@@ -1,0 +1,26 @@
+import pandas as pd 
+import numpy as np
+# import ursina 
+import torch 
+import torch.nn as nn 
+import matplotlib 
+
+## Goal of the Simple Brain 
+# we want it to walk 
+# we need to define its controls
+#  We need to define its prioities 
+
+SB_H1_size, SB_H2_size, SB_Outcomes = 30, 20, 10 
+
+
+class SimpleBrain : 
+    def __init__(self):
+        pass
+    
+    def intialInput(self, Size_of_H1, Number_Of_Inputs):
+        w = torch.randn(Size_of_H1, Number_Of_Inputs) 
+        return w
+sb = SimpleBrain()
+weights = sb.intialInput(SB_H1_size, 10)
+print(weights)
+
