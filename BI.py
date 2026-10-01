@@ -3,8 +3,8 @@
 # import ursina 
 import torch 
 import torch.nn as nn 
-import sys
-import os
+# import sys
+# import os
 import torch.optim as optim
 #import matplotlib 
 
@@ -15,7 +15,9 @@ import torch.optim as optim
 
 SB_H1_size, SB_H2_size, SB_Outcomes = 30, 20, 10 
 Organism_1_SB_File = "SB_1save.pt"
-inputs = torch.randn(1,10)
+
+
+inputs = torch.randn(1,10, requires_grad=True)
 Num_Inp = inputs.shape[1]
 
 class SimpleBrain (nn.Module): 
@@ -71,6 +73,8 @@ sb = SimpleBrain(
     SB_H2_size=SB_H2_size, 
     SB_Outcomes=SB_Outcomes
 )
+
+
 Outcome = sb(inputs)
 print(Outcome)
 
