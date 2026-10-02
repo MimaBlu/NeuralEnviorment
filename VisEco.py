@@ -1,5 +1,6 @@
 
 import math
+from turtle import position
 import numpy as np
 from PIL import Image
 from ursina import (Ursina, Entity, EditorCamera, DirectionalLight, AmbientLight,
@@ -140,9 +141,9 @@ def paint_circle(terrain, center_x, center_y, radius, terrain_binary):
             if math.hypot(x - center_x, y - center_y) <= radius: 
                 terrain[x][y] = terrain_binary
 
-def walkable(terrain, x, y):
-    if x > map_size or x < map_size: return False
-    if y > map_size or y < map_size: return False
+def walkable(terrain,x, y):
+    if x >= map_size or x < 0: return False
+    if y >= map_size or y < 0: return False
     if terrain[x][y] == mountain or terrain[x][y] == river: return False
     return True
 
@@ -280,13 +281,35 @@ class fieldDec:
         obj.rotation_y = self.rand(0, 360)
         self.shadow_at(obj, 0.9)
 
+class rabbit():
+
+    def __init__(self, terrain):
+        self.terrain = terrain
+        self.location = 2,2
+        self.spatial_directions = []
+
+    def rabbit_spawn(self):
+        while True:
+            x = np.random.randint(0, map_size)
+            y = np.random.randint(0, map_size)
+            if walkable(self.terrain, x, y):
+                self.location = (x, y)
+                return (x, y)
+    def create_rabbit(self, x, y):
+            rabbit = Entity(model='sphere', color=color.white, position=(x, 0.25, y), scale=0.5)
+
+            
+    def intel(self):
+        pass
+
+
+
 
 app = Ursina(
     title='NeuralEnviorment - regions',
     borderless=False,
     development_mode=False
     )
-
 window.color = void
 window.exit_button.visible = False
 rng = np.random.default_rng()
@@ -298,5 +321,16 @@ DirectionalLight(shadows=False, rotation=(45, -35, 0), color=color.rgb32(255, 25
 AmbientLight(color=color.rgba32(150, 165, 190, 255))
 fieldDec(terrain, rng)
 EditorCamera()
+
+
+rab = rabbit(terrain)
+spawn = rab.rabbit_spawn()
+spawn_x = spawn[0]
+spawn_y = spawn[1]
+rab.create_rabbit(spawn_x, spawn_y)
+
+
+
+
 app.run()
 
