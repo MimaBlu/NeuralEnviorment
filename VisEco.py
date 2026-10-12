@@ -74,6 +74,10 @@ Spatial_Directions = [
 ]
 
 void = color.rgb32(0, 0, 0) 
+tick_timer = 0
+tick_length = 2
+tick_count = 0
+
 
 #3x3 tiles the function will be written as a vertex on a simple 2D graph (0, 0) --> transform
 
@@ -298,7 +302,6 @@ class rabbit():
     def create_rabbit(self, x, y):
             rabbit = Entity(model='sphere', color=color.white, position=(x, 0.25, y), scale=0.5)
 
-            
     def intel(self):
         pass
 
@@ -310,11 +313,14 @@ app = Ursina(
     borderless=False,
     development_mode=False
     )
+
+
 window.color = void
 window.exit_button.visible = False
 rng = np.random.default_rng()
 terrain = build_terrain()
 text = texture(terrain)
+
 Entity(model='quad', texture=text, rotation_x=90,
        scale=(map_size, map_size), position=(map_size/2, 0, map_size/2))
 DirectionalLight(shadows=False, rotation=(45, -35, 0), color=color.rgb32(255, 250, 235))
@@ -330,6 +336,13 @@ spawn_y = spawn[1]
 rab.create_rabbit(spawn_x, spawn_y)
 
 
+def update():
+    global tick_timer, tick_count
+    tick_timer = tick_timer + time.dt
+    if tick_timer >= tick_length:
+        tick_timer = 0
+        tick_count += 1
+        print("tick", tick_count, "Rabbit location:", rab.location)
 
 
 app.run()
